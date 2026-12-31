@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variable aléatoire, espérance et écart-type (LOI-VA)</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../pages.css">
+</head>
+<body>
+<p class="chemin"><a href="../../index.html">Accueil</a> › <a href="../../index.html#LoisProbabilite">Lois de probabilité</a></p>
+<h1>Variable aléatoire, espérance et écart-type</h1>
+<p>Section <span class="code">LOI-VA</span> · au programme de 6G, 6S, 6M · mis à jour le 31 décembre 2026</p>
+<div class="classe">
+<table class="document">
+<tbody>
+<tr><td class="col-icone"><a href="theorie.pdf" title="Variable aléatoire, espérance et écart-type - Théorie" data-nom="Théorie"><img class="pdf-icon" src="../../icone_pdf.png" alt="Théorie (PDF)"></a></td><td><a href="theorie.pdf"><strong>Théorie</strong></a><br><span class="aide">Le cours complet de la section et ses exercices, avec les solutions en fin de document.</span><br><span class="variantes">Aussi en <a href="theorie_accessible.pdf">version agrandie</a> · <a href="theorie_accessible_visuel.pdf">version agrandie, figures décrites</a></span></td><td class="taille">127 Ko</td></tr>
+<tr><td class="col-icone"><a href="theorie_notes_guidees.pdf" title="Variable aléatoire, espérance et écart-type - Notes guidées" data-nom="Notes guidées"><img class="pdf-icon" src="../../icone_pdf.png" alt="Notes guidées (PDF)"></a></td><td><a href="theorie_notes_guidees.pdf"><strong>Notes guidées</strong></a><br><span class="aide">Le même cours, avec des trous à compléter en classe.</span></td><td class="taille">107 Ko</td></tr>
+<tr><td class="col-icone"><a href="devoir.pdf" title="Variable aléatoire, espérance et écart-type - Devoir" data-nom="Devoir"><img class="pdf-icon" src="../../icone_pdf.png" alt="Devoir (PDF)"></a></td><td><a href="devoir.pdf"><strong>Devoir</strong></a><br><span class="aide">L&#x27;énoncé du devoir.</span><br><span class="variantes">Aussi en <a href="devoir_accessible.pdf">version agrandie</a></span></td><td class="taille">32 Ko</td></tr>
+<tr><td class="col-icone"><a href="remediation.pdf" title="Variable aléatoire, espérance et écart-type - Remédiation" data-nom="Remédiation"><img class="pdf-icon" src="../../icone_pdf.png" alt="Remédiation (PDF)"></a></td><td><a href="remediation.pdf"><strong>Remédiation</strong></a><br><span class="aide">L&#x27;essentiel, une autre explication et des exercices guidés, si la matière n&#x27;est pas encore claire.</span><br><span class="variantes">Aussi en <a href="remediation_accessible.pdf">version agrandie</a></span></td><td class="taille">69 Ko</td></tr>
+<tr><td class="col-icone"><a href="exercices_supplementaires.pdf" title="Variable aléatoire, espérance et écart-type - Exercices supplémentaires" data-nom="Exercices supplémentaires"><img class="pdf-icon" src="../../icone_pdf.png" alt="Exercices supplémentaires (PDF)"></a></td><td><a href="exercices_supplementaires.pdf"><strong>Exercices supplémentaires</strong></a><br><span class="aide">D&#x27;autres exercices que ceux du cours, avec leurs solutions.</span><br><span class="variantes">Aussi en <a href="exercices_supplementaires_accessible.pdf">version agrandie</a></span></td><td class="taille">50 Ko</td></tr>
+<tr><td class="col-icone"><a href="exercices_nouvelle_serie.pdf" title="Variable aléatoire, espérance et écart-type - Nouvelle série d&#x27;exercices" data-nom="Nouvelle série d&#x27;exercices"><img class="pdf-icon" src="../../icone_pdf.png" alt="Nouvelle série d&#x27;exercices (PDF)"></a></td><td><a href="exercices_nouvelle_serie.pdf"><strong>Nouvelle série d&#x27;exercices</strong></a><br><span class="aide">Les mêmes exercices avec d&#x27;autres valeurs, et leurs solutions.</span><br><span class="variantes">Aussi en <a href="exercices_nouvelle_serie_accessible.pdf">version agrandie</a></span></td><td class="taille">64 Ko</td></tr>
+<tr><td class="col-icone"><a href="depassement.pdf" title="Variable aléatoire, espérance et écart-type - Pour aller plus loin" data-nom="Pour aller plus loin"><img class="pdf-icon" src="../../icone_pdf.png" alt="Pour aller plus loin (PDF)"></a></td><td><a href="depassement.pdf"><strong>Pour aller plus loin</strong></a><br><span class="aide">Des défis facultatifs, hors programme.</span><br><span class="variantes">Aussi en <a href="depassement_accessible.pdf">version agrandie</a></span></td><td class="taille">29 Ko</td></tr>
+</tbody>
+</table>
+</div>
+<p class="telephone">Sur un téléphone, tourne l'écran : le texte du PDF est alors deux fois plus grand. La version agrandie se lit encore mieux.</p>
+<h2>À la fin de cette section, tu seras capable de :</h2>
+<ul>
+<li>Définir variable aléatoire, distribution de probabilité, fonction de répartition, espérance, variance et écart-type</li>
+<li>Établir la distribution d'une variable aléatoire discrète, calculer son espérance et son écart-type</li>
+<li>Décider si un jeu est équitable ; interpréter l'espérance comme une moyenne à long terme</li>
+</ul>
+<h2>Avant de commencer</h2>
+<ul>
+<li><a href="../PRB-CALC/index.html">Probabilité d'un événement et propriétés <span class="code">PRB-CALC</span></a></li>
+<li><a href="../STAT-ECART/index.html">Variance, écart-type et inégalité de Tchebychev <span class="code">STAT-ECART</span></a></li>
+</ul>
+<h2>Cette section prépare</h2>
+<ul>
+<li><a href="../LOI-BINOM/index.html">Schéma de Bernoulli et loi binomiale <span class="code">LOI-BINOM</span></a></li>
+<li><a href="../LOI-NORM/index.html">Loi normale <span class="code">LOI-NORM</span></a></li>
+<li><a href="../LOI-UNIF/index.html">Loi uniforme <span class="code">LOI-UNIF</span></a></li>
+</ul>
+<p class="voisines"><span></span><span><a href="../LOI-UNIF/index.html">Loi uniforme <span class="code">LOI-UNIF</span></a> →</span></p>
+<footer>
+<p>© 2026 Benoît Muyldermans. Contenu sous licence
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>.
+<a href="../../accessible_aide.html">Accessibilité</a>.</p>
+</footer>
+</body>
+</html>

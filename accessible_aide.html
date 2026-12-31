@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours de mathématiques de M. Benoît MUYLDERMANS</title>
+
+	 
+	 <script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const accordions =
+        document.querySelectorAll("details.mesure");
+
+    accordions.forEach(current => {
+
+        current.addEventListener("toggle", () => {
+
+            if (!current.open) {
+                return;
+            }
+
+            accordions.forEach(other => {
+
+                if (other !== current) {
+                    other.open = false;
+                }
+
+            });
+
+        });
+
+    });
+
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const accordions =
+        document.querySelectorAll("details.mesure");
+
+    accordions.forEach(current => {
+
+        current.addEventListener("toggle", () => {
+
+            if (!current.open) return;
+
+            accordions.forEach(other => {
+                if (other !== current) {
+                    other.open = false;
+                }
+            });
+
+            current.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    });
+
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const accordions =
+        document.querySelectorAll("details.mesure");
+
+    if (accordions.length > 0) {
+        accordions[0].open = true;
+    }
+
+    accordions.forEach(current => {
+
+        current.addEventListener("toggle", () => {
+
+            if (!current.open) {
+                return;
+            }
+
+            accordions.forEach(other => {
+
+                if (other !== current) {
+                    other.open = false;
+                }
+
+            });
+
+        });
+
+    });
+
+});
+
+</script>
+
+</head>
+
+<style>
+:root{
+    --couleur-etaye:#2e7d32;
+    --couleur-etaye-bg:#e8f5e9;
+
+    --couleur-plausible:#ef6c00;
+    --couleur-plausible-bg:#fff3e0;
+
+    --couleur-non:#757575;
+    --couleur-non-bg:#f5f5f5;
+
+    --couleur-bordure:#dcdcdc;
+    --couleur-fond:#fafafa;
+
+    --rayon:12px;
+}
+
+/* =====================================
+   CONTENEUR GENERAL
+===================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+.accessibilite {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1rem;
+    line-height: 1.7;
+}
+
+/* =====================================
+   INFOBOX INTRODUCTION
+===================================== */
+
+.intro-box {
+    background: #eef6ff;
+    border-left: 6px solid #1976d2;
+    padding: 1.25rem;
+    border-radius: var(--rayon);
+    margin-bottom: 2rem;
+}
+
+/* =====================================
+   LEGENDE DES STATUTS
+===================================== */
+
+.legendes {
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin:2rem 0;
+}
+
+.legende {
+    flex:1;
+    min-width:220px;
+    padding:1rem;
+    border-radius:var(--rayon);
+}
+
+.legende.etaye{
+    background:var(--couleur-etaye-bg);
+    border-left:5px solid var(--couleur-etaye);
+}
+
+.legende.plausible{
+    background:var(--couleur-plausible-bg);
+    border-left:5px solid var(--couleur-plausible);
+}
+
+.legende.non{
+    background:var(--couleur-non-bg);
+    border-left:5px solid var(--couleur-non);
+}
+
+/* =====================================
+   ACCORDEONS
+===================================== */
+
+details.mesure{
+    margin-bottom:1rem;
+    border:1px solid var(--couleur-bordure);
+    border-radius:var(--rayon);
+    overflow:hidden;
+    background:white;
+}
+
+details.mesure summary{
+    list-style:none;
+    cursor:pointer;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:1rem;
+    padding:1rem 1.25rem;
+
+    font-weight:600;
+    font-size:1.1rem;
+
+    background:var(--couleur-fond);
+}
+
+details.mesure summary::-webkit-details-marker{
+    display:none;
+}
+
+details.mesure summary::after{
+    content:"+";
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+details[open] summary::after{
+    content:"−";
+}
+
+.mesure-contenu{
+    padding:1.25rem;
+}
+
+/* =====================================
+   BADGES
+===================================== */
+
+.badge{
+    display:inline-block;
+    padding:.25rem .75rem;
+    border-radius:999px;
+    font-size:.9rem;
+    font-weight:600;
+    margin-bottom:1rem;
+}
+
+.badge.etaye{
+    background:var(--couleur-etaye-bg);
+    color:var(--couleur-etaye);
+}
+
+.badge.plausible{
+    background:var(--couleur-plausible-bg);
+    color:var(--couleur-plausible);
+}
+
+.badge.non{
+    background:var(--couleur-non-bg);
+    color:var(--couleur-non);
+}
+
+h1,h2,h3{
+    line-height:1.3;
+}
+
+ul li{
+    margin-bottom:.5rem;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:700px){
+
+    .accessibilite{
+        padding:.5rem;
+    }
+
+    details.mesure summary{
+        font-size:1rem;
+        padding:.9rem;
+    }
+
+    .mesure-contenu{
+        padding:1rem;
+    }
+
+    .legendes{
+        flex-direction:column;
+    }
+}
+</style>
+<body>
+
+<div class="accessibilite">
+
+<h1>Accessibilité et ressources pédagogiques</h1>
+
+<div class="intro-box">
+
+<p>
+Chaque élève est unique. Lorsqu'un élève bénéficie
+d'aménagements raisonnables au sens du décret du
+7 décembre 2017 relatif à l'accueil des élèves à besoins
+spécifiques, ceux-ci sont définis individuellement
+en fonction de sa situation personnelle.
+</p>
+
+<p>
+Ce site est destiné à l'ensemble des élèves.
+Il serait donc impossible d'y reproduire l'ensemble des
+adaptations particulières accordées à chacun. D'autant que celles-ci ne sont pas toutes relatives
+aux notes et supports pédagogiques. Il serait restrictif d'omettre les aménagements qui ont lieux lors des cours eux-mêmes, voire des interrogations et contrôles, et qui représentent une très grande part des aménagements en question.
+</p>
+
+<p>
+Les recherches actuelles en pédagogie indiquent cependant
+que certaines mesures à mettre en place dans les notes pédagogiques et supports visuels profitent à tous les élèves et plus particulièrement à ceux qui rencontrent des difficultés.
+Les ressources proposées ici ont été conçues en tenant
+compte autant que possible de l'état actuel des connaissances
+scientifiques.
+</p>
+
+</div>
+
+<h2>Comment lire cette page ?</h2>
+
+<div class="legendes">
+
+    <div class="legende etaye">
+        <h3>🟢 Étayé</h3>
+        <p>
+            Efficacité soutenue par un ensemble cohérent
+            de recherches scientifiques.
+        </p>
+    </div>
+
+    <div class="legende plausible">
+        <h3>🟠 Plausible</h3>
+        <p>
+            Mesure largement utilisée et raisonnable,
+            mais dont les effets sont moins bien établis.
+        </p>
+    </div>
+
+    <div class="legende non">
+        <h3>⚪ Non étayé</h3>
+        <p>
+            Mesure populaire ou fréquemment recommandée,
+            mais dont l'efficacité n'a pas pu être démontrée.
+        </p>
+    </div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- MESURE 1 -->
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Exemples résolus et enseignement explicite
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge etaye">🟢 Étayé</div>
+
+<p>
+Les exemples résolus, l'étayage progressif et
+l'enseignement explicite font partie des mesures les mieux
+documentées pour les élèves rencontrant des difficultés
+en mathématiques.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<ul>
+<li>Introduction progressive des notions.</li>
+<li>Section « Découvrir » basée sur des situations concrètes.</li>
+<li>Section « Formalisation » reliant intuition et langage mathématique.</li>
+<li>Résolutions détaillées étape par étape.</li>
+<li>Documents de remédiation supplémentaires.</li>
+<li>Auto-évaluation « Ai-je bien compris ? » avec renvois.</li>
+</ul>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Pratique de récupération espacée
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge etaye">🟢 Étayé</div>
+
+<p>
+L'effet positif des rappels réguliers et de la récupération
+active est solidement établi.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Chaque leçon débute par un rappel des notions
+antérieures accompagné d'exercices de réactivation.
+</p>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Notes guidées à compléter
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge etaye">🟢 Étayé (effet modéré)</div>
+
+<p>
+Les notes guidées améliorent généralement la qualité de
+la prise de notes et la rétention des informations.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Les documents « Théorie - Notes guidées » ainsi que leurs
+correctifs sont disponibles afin de limiter les erreurs et
+de faciliter la mise à jour des notes. De plus des versions complètées (sans les "trous") sont disponibles pour tous en cas d'absence ou de doute... 
+</p>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Lecture vocale et compatibilité avec les synthèses vocales
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge etaye">🟢 Étayé (effet modéré)</div>
+
+<p>
+Les outils de lecture vocale peuvent constituer une aide
+utile pour certains élèves présentant des difficultés de lecture.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Les documents PDF sont compatibles avec les principaux
+lecteurs et outils de synthèse vocale.
+</p>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Documents accessibles visuellement
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge plausible">🟠 Plausible</div>
+
+<p>
+Les adaptations typographiques présentent peu
+d'inconvénients et peuvent améliorer le confort de lecture.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<ul>
+<li>Version « accessible » des documents.</li>
+<li>Taille de caractère augmentée.</li>
+<li>Police sans empattement lorsque cela est possible.</li>
+<li>Descriptions textuelles des figures pour que les outils de "lecture automatique" puisse les décrire</li>
+<li>Figures vectorielles agrandissables sans perte de qualité.</li>
+</ul>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Temps supplémentaire
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge plausible">🟠 Plausible</div>
+
+<p>
+Le bénéfice dépend fortement de la nature de la tâche et
+des difficultés rencontrées par l'élève.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Les contrôles certificatifs prévoient plus de temps pour les élèves concernés. Pour les autres épreuves, ce temps additionel pourra être pris lors d'"heures de fourche", de "classe de remédiation" ou simplement à la maison. Sinon, les élèves concernés seront invités à se concentrer uniquement sur les exercices de niveau adéquat selon leur propre niveau de compréhension; à cette fin les niveaux de difficultés de chaque exercice est noté à proximité de l'énoncé
+</p>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Calculatrice et fiche-outil
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge plausible">🟠 Plausible</div>
+
+<p>
+Cette mesure peut compenser certaines difficultés
+de mémorisation ou de calcul lorsque celles-ci ne sont
+pas directement l'objet de l'évaluation.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Cet aspect en encore à l'étude car une forme générique ne semble pas adaptée aux problèmes spécifiques des élèves dans ce domaine. Le problème est surtout de trouver une bonne "aide" qui permette tout de même de juger l'acquisition de la compétence...
+</p>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Polices dites « dyslexiques »
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge non">⚪ Non étayé</div>
+
+<p>
+Les études disponibles ne montrent pas d'avantage clair
+des polices spécialisées par rapport aux polices classiques
+sans empattement.
+</p>
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Les polices utilisées sont sans sérif, les fontes sont grandes et les interlignes larges. Les figures sont disponibles en grandes tailles (en plus du zoom possible dans les programmes d'affichage) et sont toujours vectorielles (pas de pixellisation lors des agrandissements). De plus dans ma propre expérience, l'usag de OpenDyslexic est à terme contre-productif. Si dans l'immédiat cela n'aide ni ne nuit, à plus longue échéance on constate que ces enfants lisent des textes 'ordinaires' (donc non-imprimé dans cette police-là) plus difficilement par manque d'entrainement, ou plutôt à cause d'un entrainement vers une autre voie...
+</p>
+
+</div>
+</details>
+
+<!-- ====================================================== -->
+
+<details class="mesure">
+<summary>
+Styles d'apprentissage et intelligences multiples
+</summary>
+
+<div class="mesure-contenu">
+
+<div class="badge non">⚪ Non étayé</div>
+
+<p>
+Les preuves scientifiques ne permettent pas de conclure
+à l'existence de profils d'apprentissage nécessitant des
+méthodes d'enseignement entièrement différentes.
+</p>
+Malgré une abondante littérature pédagogique sur le sujet faisant cette assimilation, son bien-fondé reste non-étayé.  Gardner lui-même a souvent pris ses distances avec l'assimilation de ces deux choses distinctes.
+
+<h3>Ce qui est mis en place</h3>
+
+<p>
+Néanmoins, tant qu'à proposer différentes approches pour les explications, j'ai tâché de varier les 'intelligences multiples' mises en œuvre par chacune. Ainsi autant que possible une explication grâce à des mouvements ou des manipulations (intelligences kynesthésique et spaciale), une explication grâce à des mise en situation par les élèves qui peuvent alors échanger leurs poitns de vue (intelligences linguistique et inter-personnelle) et/ou une explication grâce un problème (simple mais inconnu) à résoudre personnellement pour mettre en œuvre le sujet d'apprentissage (intelligence intra-personnelle) seront proposées alors que la démarche structurée et formelle (intelligence logico-mathématique) sera réservée pour la partie des définitions et caractéristiques. J'ai peu eu l'occasion de cibler les intelligences musicale (hormis pour les harmoniques et fonctions trigonométriques) et naturaliste (hormis les modèles exponentiels des populations vivantes).
+</p>
+
+</div>
+</details>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page introuvable</title>
+    <link rel="stylesheet" href="/math/style.css">
+    <link rel="stylesheet" href="/math/pages.css">
+</head>
+<body>
+<h1>Page introuvable</h1>
+<p>Cette page n'existe pas (ou pas encore). Vérifie le code de la section,
+ou cherche-la sur la <a href="/math/index.html">page d'accueil</a>.</p>
+<footer>
+<p>© 2026 Benoît Muyldermans. Contenu sous licence
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>.
+<a href="/math/accessible_aide.html">Accessibilité</a>.</p>
+</footer>
+<script>
+// « /s/lim-fonc » : les adresses distinguent les majuscules, on corrige pour l'élève
+const m = location.pathname.match(/^(.*\/s\/)([^\/]+)(\/.*)?$/);
+if (m && m[2] !== m[2].toUpperCase()) location.replace(m[1] + m[2].toUpperCase() + (m[3] || "/"));
+</script>
+</body>
+</html>
